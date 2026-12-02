@@ -17,3 +17,9 @@
   --color-slate-700: #334155;
   --color-slate-900: #0f172a;
 }
+
+/* Base accessibility: visible focus for keyboard users */
+*:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
