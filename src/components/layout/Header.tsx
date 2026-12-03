@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { Wordmark } from "@/components/ui/Wordmark";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -31,14 +32,9 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
       <Container>
         <div className="flex h-16 items-center justify-between gap-4">
-          <Link
-            href="/"
-            className="text-lg font-bold tracking-tight text-navy-900"
-            aria-label="Dev Connect home"
-            onClick={() => setOpen(false)}
-          >
-            Dev Connect
-          </Link>
+          <div onClick={() => setOpen(false)}>
+            <Wordmark size="md" animated />
+          </div>
 
           <nav
             aria-label="Primary"

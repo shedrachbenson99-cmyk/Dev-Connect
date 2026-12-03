@@ -4,6 +4,8 @@ import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { DeveloperVisual } from "@/components/ui/DeveloperVisual";
+import { RotatingTagline } from "@/components/ui/RotatingTagline";
+import { Wordmark } from "@/components/ui/Wordmark";
 
 const discussions = [
   {
@@ -79,10 +81,11 @@ export default function Home() {
           <div className="py-12 sm:py-16 lg:py-20">
             <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
               <div className="max-w-2xl">
-                <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">
-                  Dev Connect
-                </p>
-                <h1 className="mt-3 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl lg:text-5xl">
+                <div className="animate-logo-entrance">
+                  <Wordmark size="md" />
+                </div>
+                <RotatingTagline />
+                <h1 className="mt-3 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl lg:text-5xl animate-fade-in-up" style={{ animationDelay: "0.15s" }}>
                   Where developers connect, learn, and build together.
                 </h1>
                 <p className="mt-4 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
@@ -341,13 +344,13 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="border-t border-slate-200 bg-navy-900 py-16 sm:py-20">
+      <section className="border-t border-slate-200 bg-slate-50 py-16 sm:py-20">
         <Container>
           <div className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
               Ready to grow as a developer?
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-slate-300">
+            <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-navy-700">
               Join a community of developers learning, building and growing
               together.
             </p>
@@ -355,12 +358,7 @@ export default function Home() {
               <Button href="/join" variant="primary" size="lg">
                 Join Community
               </Button>
-              <Button
-                href="/signin"
-                variant="secondary"
-                size="lg"
-                className="border-white text-white hover:bg-white hover:text-navy-900"
-              >
+              <Button href="/signin" variant="secondary" size="lg">
                 Sign In
               </Button>
             </div>

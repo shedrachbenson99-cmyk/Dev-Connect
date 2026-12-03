@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import { Wordmark } from "@/components/ui/Wordmark";
 
 const footerGroups = [
   {
@@ -26,12 +27,7 @@ export function Footer() {
       <Container>
         <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
-            <Link
-              href="/"
-              className="text-lg font-bold tracking-tight text-navy-900"
-            >
-              Dev Connect
-            </Link>
+            <Wordmark size="md" />
             <p className="mt-3 max-w-md text-sm leading-6 text-slate-600">
               Connect. Learn. Build. Grow. A global developer ecosystem where
               beginners, intermediate and advanced developers learn, connect,

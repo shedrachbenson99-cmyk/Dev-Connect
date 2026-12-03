@@ -3,23 +3,68 @@
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --color-navy-900: #0a1628;
-  --color-navy-800: #0f2340;
-  --color-navy-700: #1a3a5c;
-  --color-blue-600: #1d4ed8;
-  --color-blue-500: #2563eb;
-  --color-blue-100: #dbeafe;
-  --color-slate-50: #f8fafc;
-  --color-slate-100: #f1f5f9;
-  --color-slate-200: #e2e8f0;
-  --color-slate-500: #64748b;
-  --color-slate-600: #475569;
-  --color-slate-700: #334155;
-  --color-slate-900: #0f172a;
+  /* Official Dev Connect brand palette */
+  --color-cream: #f8f7f2;       /* milky white — main background */
+  --color-navy-900: #142b4a;    /* deep navy — CONNECT, headings, body, buttons */
+  --color-navy-800: #1a3560;
+  --color-navy-700: #24477a;
+  --color-navy-500: #3a5a85;
+  --color-blue-600: #2f5f9a;    /* soft blue accent */
+  --color-blue-500: #3b72b0;
+  --color-blue-100: #e3eaf3;
+  --color-slate-50: #f8f7f2;    /* milky white */
+  --color-slate-100: #f0ede4;   /* warm off-white */
+  --color-slate-200: #e6e2d8;   /* light warm border */
+  --color-slate-500: #5a6478;
+  --color-slate-600: #3a4a63;
+  --color-slate-700: #374151;
+  --color-slate-900: #142b4a;   /* deep navy text */
+}
+
+/* Keyframes for restrained entrance animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logo-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out both;
+}
+
+.animate-logo-entrance {
+  animation: logo-entrance 0.7s ease-out both;
 }
 
 /* Base accessibility: visible focus for keyboard users */
 *:focus-visible {
-  outline: 2px solid #1d4ed8;
+  outline: 2px solid #142b4a;
   outline-offset: 2px;
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
